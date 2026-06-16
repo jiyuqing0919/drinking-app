@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>余亚磊，少喝点 ❤️</title>
+  <style>
+    /* === Reset & Base === */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%;
+      overflow: hidden;
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: #4a3728;
+      background: #fef3e8;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    /* === Pages Container === */
+    .pages-wrapper {
+      width: 100%; height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+    .pages-track {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      transition: transform 0.7s cubic-bezier(0.34, 1, 0.64, 1);
+      will-change: transform;
+    }
+    .page {
+      width: 100%; height: 100vh; flex-shrink: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 40px 24px;
+      position: relative;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* === Navigation Dots === */
+    .nav-dots {
+      position: fixed;
+      right: 18px; top: 50%;
+      transform: translateY(-50%);
+      display: flex; flex-direction: column;
+      gap: 12px;
+      z-index: 50;
+    }
+    .nav-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: rgba(196, 103, 74, 0.25);
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      padding: 0;
+    }
+    .nav-dot.active {
+      background: #c4674a;
+      box-shadow: 0 0 12px rgba(196, 103, 74, 0.4);
+      transform: scale(1.3);
+    }
+
+    /* === Scroll Indicators === */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      z-index: 10;
+      animation: floatArrow 2s ease-in-out infinite;
+      cursor: pointer;
+      opacity: 0.7;
+      transition: opacity 0.3s;
+    }
+    .scroll-indicator:hover { opacity: 1; }
+    .scroll-indicator span { font-size: 0.78rem; color: #b0806a; white-space: nowrap; }
+    .scroll-indicator .arrow { font-size: 1.4rem; line-height: 1; }
+    @keyframes floatArrow {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+
+    .scroll-indicator.top {
+      top: 12px; bottom: auto;
+      animation-name: floatArrowUp;
+    }
+    @keyframes floatArrowUp {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-6px); }
+    }
+
+    .page-indicator {
+      font-size: 0.75rem;
+      color: #b0806a;
+      position: absolute;
+      top: 16px; right: 24px;
+      z-index: 10;
+      background: rgba(255,255,255,0.5);
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    /* ============ PAGE 1: HERO ============ */
+    .page-1 {
+      background: radial-gradient(ellipse at 50% 30%, #fce4d6 0%, #fef3e8 70%);
+      text-align: center;
+    }
+    .page-1 .heart-icon { font-size: 4.5rem; animation: heartbeat 2s ease-in-out infinite; }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.2); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.15); }
+      60% { transform: scale(1); }
+    }
+    .page-1 h1 {
+      font-size: clamp(2.2rem, 7vw, 3.8rem);
+      margin: 16px 0 10px;
+      background: linear-gradient(135deg, #c4674a, #e8835a);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.3;
+    }
+    .page-1 .subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      color: #7a5d4a;
+      max-width: 480px;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+    .page-1 .subtitle strong { font-weight: 600; }
+    .page-1 .deco-text {
+      margin-top: 28px;
+      font-size: 0.9rem;
+      color: #c0806a;
+      letter-spacing: 2px;
+    }
+
+    /* ============ PAGE 2: 你的健康我的依靠~ ============ */
+    .page-2 {
+      background: linear-gradient(135deg, #fef3e8 0%, #fce4d6 100%);
+      justify-content: flex-start;
+      padding-top: 60px;
+    }
+    .page-2 .section-title {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .page-2 .section-title h2 {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      color: #c4674a;
+    }
+    .page-2 .section-title p {
+      color: #8a6d5a;
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    /* Flip Cards Grid */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      width: 100%;
+      max-width: 780px;
+      padding: 0 8px;
+    }
+    .flip-card {
+      perspective: 800px;
+      height: 140px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.2s;
+    }
+    .flip-card:active { transform: scale(0.97); }
+    .flip-card-inner {
+      position: relative;
+      width: 100%; height: 100%;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%; height: 100%;
+      border-radius: 16px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      box-shadow: 0 4px 16px rgba(200,120,80,0.12);
+    }
+    .flip-card-front {
+      background: linear-gradient(135deg, #fff5ed, #fff0e8);
+      border: 2px solid #f0d5c4;
+    }
+    .flip-card-front .big-emoji { font-size: 2rem; margin-bottom: 6px; }
+    .flip-card-front .sweet-text {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #c4674a;
+      line-height: 1.4;
+    }
+    .flip-card-front .hint-flip {
+      font-size: 0.65rem;
+      color: #c0a090;
+      margin-top: 6px;
+    }
+    .flip-card-back {
+      background: white;
+      transform: rotateY(180deg);
+      border: 2px solid #e8b4a0;
+    }
+    .flip-card-back .icon { font-size: 1.4rem; margin-bottom: 4px; }
+    .flip-card-back h4 {
+      font-size: 0.85rem; color: #c4674a;
+      margin-bottom: 4px;
+    }
+    .flip-card-back p {
+      font-size: 0.72rem; color: #6b5a4e;
+      line-height: 1.5;
+    }
+
+    /* ============ PAGE 3: 健康数据 ============ */
+    .page-3 {
+      background: linear-gradient(135deg, #fce4d6, #fef3e8);
+      text-align: center;
+      justify-content: flex-start;
+      padding-top: 50px;
+    }
+    .page-3 .section-title {
+      margin-bottom: 32px;
+    }
+    .page-3 .section-title h2 {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      color: #c4674a;
+    }
+    .page-3 .section-title p {
+      color: #8a6d5a;
+      font-size: 0.95rem;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      width: 100%;
+      max-width: 500px;
+    }
+    .stat-card {
+      background: white;
+      border-radius: 18px;
+      padding: 24px 16px;
+      box-shadow: 0 6px 24px rgba(200,120,80,0.1);
+      transition: transform 0.3s;
+    }
+    .stat-card:hover { transform: scale(1.04); }
+    .stat-card .num {
+      font-size: 2.4rem; font-weight: 800;
+      background: linear-gradient(135deg, #c4674a, #e8835a);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-card .label {
+      font-size: 0.85rem; color: #7a5d4a; margin-top: 4px;
+    }
+    .stat-card .desc {
+      font-size: 0.75rem; color: #b0806a; margin-top: 6px;
+    }
+    .health-tip {
+      margin-top: 20px;
+      background: rgba(255,255,255,0.6);
+      border-radius: 12px;
+      padding: 12px 20px;
+      max-width: 460px;
+      font-size: 0.85rem;
+      color: #7a5d4a;
+      border: 1px solid #f0d5c4;
+    }
+
+    /* ============ PAGE 4: 打卡 ============ */
+    .page-4 {
+      background: linear-gradient(135deg, #fff0e8, #ffe8dc);
+      text-align: center;
+    }
+    .page-4 .section-title { margin-bottom: 24px; }
+    .page-4 .section-title h2 {
+      font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+      color: #c4674a;
+    }
+    .page-4 .section-title p { color: #8a6d5a; font-size: 0.9rem; }
+    .streak-box {
+      background: white;
+      border-radius: 24px;
+      padding: 32px 28px;
+      box-shadow: 0 12px 40px rgba(200,120,80,0.12);
+      max-width: 400px; width: 100%;
+    }
+    .streak-box .days {
+      font-size: 4rem; font-weight: 800;
+      background: linear-gradient(135deg, #c4674a, #e8835a);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+    }
+    .streak-box .days-label { font-size: 1.1rem; color: #7a5d4a; margin-bottom: 8px; }
+    .streak-controls { margin-top: 16px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: linear-gradient(135deg, #e8835a, #c4674a);
+      color: white; border: none;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-size: 1rem; font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+      box-shadow: 0 6px 20px rgba(200,120,80,0.25);
+      -webkit-tap-highlight-color: transparent;
+      min-height: 44px;
+    }
+    .btn:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 10px 28px rgba(200,120,80,0.35); }
+    .btn:active { transform: scale(0.96); }
+    .btn-secondary {
+      background: white;
+      color: #c4674a;
+      border: 2px solid #e8b4a0;
+      box-shadow: none;
+    }
+    .btn-secondary:hover { background: #fef3e8; box-shadow: none; }
+    .streak-msg {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: #7a5d4a;
+      min-height: 1.6rem;
+    }
+
+    /* ============ PAGE 6: 余亚磊怎么说 ============ */
+    .page-sayings {
+      background: linear-gradient(135deg, #e8f4fd 0%, #fef3e8 50%, #fce4d6 100%);
+      justify-content: center;
+      gap: 0;
+    }
+    .sayings-scene {
+      display: flex;
+      align-items: flex-end;
+      gap: 0;
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      justify-content: center;
+    }
+    /* === Cartoon Boy === */
+    .cartoon-boy {
+      position: relative;
+      width: 140px;
+      height: 220px;
+      flex-shrink: 0;
+      animation: boyBounce 2s ease-in-out infinite;
+    }
+    @keyframes boyBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    /* Hair */
+    .boy-hair {
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 80px; height: 40px;
+      background: #3a2a1a;
+      border-radius: 40px 40px 0 0;
+      z-index: 2;
+    }
+    .boy-hair::before {
+      content: '';
+      position: absolute;
+      top: 8px; left: -6px;
+      width: 30px; height: 35px;
+      background: #3a2a1a;
+      border-radius: 50% 0 0 50%;
+    }
+    .boy-hair::after {
+      content: '';
+      position: absolute;
+      top: 8px; right: -6px;
+      width: 30px; height: 35px;
+      background: #3a2a1a;
+      border-radius: 0 50% 50% 0;
+    }
+    /* Head */
+    .boy-head {
+      position: absolute;
+      top: 28px; left: 50%;
+      transform: translateX(-50%);
+      width: 76px; height: 72px;
+      background: #fdd9b5;
+      border-radius: 50%;
+      z-index: 1;
+    }
+    /* Eyes */
+    .boy-eyes {
+      position: absolute;
+      top: 26px; left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .boy-eye {
+      width: 10px; height: 12px;
+      background: #2a1a0a;
+      border-radius: 50%;
+      position: relative;
+    }
+    .boy-eye::after {
+      content: '';
+      position: absolute;
+      top: 2px; left: 2px;
+      width: 4px; height: 4px;
+      background: white;
+      border-radius: 50%;
+    }
+    /* Smile */
+    .boy-smile {
+      position: absolute;
+      top: 46px; left: 50%;
+      transform: translateX(-50%);
+      width: 20px; height: 10px;
+      border-bottom: 3px solid #c4674a;
+      border-radius: 0 0 20px 20px;
+    }
+    /* Blush */
+    .boy-blush-l, .boy-blush-r {
+      position: absolute;
+      top: 40px;
+      width: 12px; height: 8px;
+      background: rgba(232,131,90,0.35);
+      border-radius: 50%;
+    }
+    .boy-blush-l { left: 8px; }
+    .boy-blush-r { right: 8px; }
+    /* Neck */
+    .boy-neck {
+      position: absolute;
+      top: 96px; left: 50%;
+      transform: translateX(-50%);
+      width: 18px; height: 14px;
+      background: #fdd9b5;
+    }
+    /* Body / Shirt */
+    .boy-body {
+      position: absolute;
+      top: 108px; left: 50%;
+      transform: translateX(-50%);
+      width: 70px; height: 60px;
+      background: linear-gradient(135deg, #5b9bd5, #4a8ac4);
+      border-radius: 12px 12px 8px 8px;
+    }
+    /* Shirt collar */
+    .boy-body::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 0; height: 0;
+      border-left: 12px solid transparent;
+      border-right: 12px solid transparent;
+      border-top: 14px solid #fdd9b5;
+    }
+    /* Left arm (down) */
+    .boy-arm-l {
+      position: absolute;
+      top: 112px; left: 14px;
+      width: 16px; height: 48px;
+      background: #5b9bd5;
+      border-radius: 8px;
+      transform-origin: top center;
+      transform: rotate(8deg);
+    }
+    .boy-arm-l::after {
+      content: '';
+      position: absolute;
+      bottom: -8px; left: 50%;
+      transform: translateX(-50%);
+      width: 14px; height: 14px;
+      background: #fdd9b5;
+      border-radius: 50%;
+    }
+    /* Right arm (waving / cheering) */
+    .boy-arm-r {
+      position: absolute;
+      top: 100px; right: 8px;
+      width: 16px; height: 52px;
+      background: #5b9bd5;
+      border-radius: 8px;
+      transform-origin: top center;
+      animation: waveArm 1s ease-in-out infinite;
+    }
+    .boy-arm-r::after {
+      content: '';
+      position: absolute;
+      top: -10px; left: 50%;
+      transform: translateX(-50%);
+      width: 14px; height: 14px;
+      background: #fdd9b5;
+      border-radius: 50%;
+    }
+    @keyframes waveArm {
+      0%, 100% { transform: rotate(-45deg); }
+      50% { transform: rotate(-70deg); }
+    }
+    /* Left leg */
+    .boy-leg-l {
+      position: absolute;
+      top: 166px; left: 42px;
+      width: 16px; height: 40px;
+      background: #4a6fa5;
+      border-radius: 6px;
+      transform: rotate(-3deg);
+    }
+    .boy-leg-l::after {
+      content: '';
+      position: absolute;
+      bottom: -6px; left: -2px;
+      width: 22px; height: 10px;
+      background: #8B5E3C;
+      border-radius: 6px 10px 4px 4px;
+    }
+    /* Right leg */
+    .boy-leg-r {
+      position: absolute;
+      top: 166px; right: 42px;
+      width: 16px; height: 40px;
+      background: #4a6fa5;
+      border-radius: 6px;
+      transform: rotate(3deg);
+    }
+    .boy-leg-r::after {
+      content: '';
+      position: absolute;
+      bottom: -6px; right: -2px;
+      width: 22px; height: 10px;
+      background: #8B5E3C;
+      border-radius: 10px 6px 4px 4px;
+    }
+    /* Sparkles around the boy */
+    .sparkle {
+      position: absolute;
+      font-size: 1.2rem;
+      animation: sparkleFloat 2s ease-in-out infinite;
+    }
+    .sparkle:nth-child(1) { top: -10px; left: -15px; animation-delay: 0s; }
+    .sparkle:nth-child(2) { top: 5px; right: -20px; animation-delay: 0.5s; }
+    .sparkle:nth-child(3) { top: -5px; right: 10px; animation-delay: 1s; }
+    .sparkle:nth-child(4) { top: 30px; left: -25px; animation-delay: 1.5s; }
+    @keyframes sparkleFloat {
+      0%, 100% { transform: scale(0.6) translateY(0); opacity: 0.4; }
+      50% { transform: scale(1.2) translateY(-6px); opacity: 1; }
+    }
+    /* === Speech Bubble === */
+    .speech-bubble {
+      position: relative;
+      background: white;
+      border-radius: 20px;
+      padding: 18px 22px;
+      max-width: 260px;
+      box-shadow: 0 6px 24px rgba(200,120,80,0.15);
+      border: 2px solid #f0d5c4;
+      cursor: pointer;
+      transition: all 0.4s;
+      -webkit-tap-highlight-color: transparent;
+      margin-left: -10px;
+      margin-bottom: 20px;
+    }
+    .speech-bubble::before {
+      content: '';
+      position: absolute;
+      left: -12px; bottom: 28px;
+      width: 0; height: 0;
+      border-top: 10px solid transparent;
+      border-bottom: 10px solid transparent;
+      border-right: 14px solid white;
+      filter: drop-shadow(-3px 0 2px rgba(200,120,80,0.1));
+    }
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      left: -10px; bottom: 30px;
+      width: 0; height: 0;
+      border-top: 8px solid transparent;
+      border-bottom: 8px solid transparent;
+      border-right: 12px solid white;
+    }
+    .bubble-initial {
+      font-size: 1rem;
+      color: #c4674a;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.5;
+    }
+    .bubble-initial .tap-hint {
+      font-size: 0.75rem;
+      color: #b0806a;
+      margin-top: 4px;
+      font-weight: 400;
+    }
+    .bubble-sayings {
+      display: none;
+    }
+    .bubble-sayings.show {
+      display: block;
+      animation: fadeUp 0.4s ease;
+    }
+    .bubble-sayings .saying-line {
+      font-size: 0.82rem;
+      color: #5a4a3a;
+      line-height: 1.8;
+      text-align: center;
+      padding: 2px 0;
+      border-bottom: 1px dashed #f0d5c4;
+    }
+    .bubble-sayings .saying-line:last-child {
+      border-bottom: none;
+    }
+    .bubble-sayings .saying-line .rhyme {
+      color: #c4674a;
+      font-weight: 600;
+    }
+    .sayings-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #c4674a;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .sayings-hint {
+      font-size: 0.8rem;
+      color: #b0806a;
+      text-align: center;
+      margin-top: 12px;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+    @media (max-width: 600px) {
+      .cartoon-boy { width: 110px; height: 180px; }
+      .boy-hair { width: 64px; height: 32px; }
+      .boy-head { width: 60px; height: 58px; top: 22px; }
+      .boy-eyes { top: 22px; width: 32px; }
+      .boy-eye { width: 8px; height: 10px; }
+      .boy-smile { top: 38px; width: 16px; height: 8px; }
+      .boy-blush-l, .boy-blush-r { top: 34px; width: 10px; height: 6px; }
+      .boy-blush-l { left: 6px; }
+      .boy-blush-r { right: 6px; }
+      .boy-neck { top: 78px; width: 14px; height: 10px; }
+      .boy-body { top: 86px; width: 56px; height: 48px; }
+      .boy-arm-l { top: 90px; left: 10px; width: 13px; height: 40px; }
+      .boy-arm-r { top: 82px; right: 6px; width: 13px; height: 42px; }
+      .boy-leg-l, .boy-leg-r { top: 132px; width: 13px; height: 34px; }
+      .boy-leg-l { left: 34px; }
+      .boy-leg-r { right: 34px; }
+      .speech-bubble { max-width: 220px; padding: 14px 16px; margin-bottom: 16px; }
+      .bubble-initial { font-size: 0.88rem; }
+      .bubble-sayings .saying-line { font-size: 0.72rem; line-height: 1.7; }
+      .sayings-title { font-size: 1.1rem; }
+    }
+    @media (max-width: 400px) {
+      .cartoon-boy { width: 90px; height: 155px; }
+      .boy-hair { width: 52px; height: 26px; }
+      .boy-head { width: 48px; height: 48px; top: 18px; }
+      .boy-eyes { top: 18px; width: 26px; }
+      .boy-eye { width: 7px; height: 8px; }
+      .boy-smile { top: 32px; width: 13px; height: 6px; border-bottom-width: 2px; }
+      .boy-blush-l, .boy-blush-r { top: 28px; width: 8px; height: 5px; }
+      .boy-blush-l { left: 5px; }
+      .boy-blush-r { right: 5px; }
+      .boy-neck { top: 64px; width: 12px; height: 8px; }
+      .boy-body { top: 70px; width: 46px; height: 40px; }
+      .boy-body::before { border-left-width: 9px; border-right-width: 9px; border-top-width: 10px; }
+      .boy-arm-l { top: 74px; left: 8px; width: 11px; height: 34px; }
+      .boy-arm-r { top: 68px; right: 4px; width: 11px; height: 36px; }
+      .boy-leg-l, .boy-leg-r { top: 108px; width: 11px; height: 28px; }
+      .boy-leg-l { left: 28px; }
+      .boy-leg-r { right: 28px; }
+      .speech-bubble { max-width: 200px; padding: 12px 14px; }
+      .bubble-initial { font-size: 0.82rem; }
+      .bubble-sayings .saying-line { font-size: 0.68rem; }
+      .sayings-title { font-size: 1rem; }
+    }
+
+    /* ============ PAGE 5: 承诺书 ============ */
+    .page-5 {
+      background: linear-gradient(135deg, #fff5ed, #fef0e8);
+    }
+    .page-5 .section-title { text-align: center; margin-bottom: 20px; }
+    .page-5 .section-title h2 {
+      font-size: clamp(1.4rem, 3.5vw, 1.8rem);
+      color: #c4674a;
+    }
+    .page-5 .section-title p { color: #8a6d5a; font-size: 0.9rem; }
+    .promise-area {
+      background: white;
+      border-radius: 20px;
+      padding: 28px 24px;
+      max-width: 500px; width: 100%;
+      box-shadow: 0 8px 30px rgba(200,120,80,0.1);
+      text-align: center;
+    }
+    .promise-area textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid #f0d5c4;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      resize: vertical; min-height: 90px;
+      transition: border-color 0.3s;
+      background: #fefaf8;
+    }
+    .promise-area textarea:focus {
+      outline: none;
+      border-color: #e8835a;
+      box-shadow: 0 0 0 4px rgba(232,131,90,0.12);
+    }
+    .promise-area .btn { margin-top: 12px; }
+    .promise-result {
+      display: none;
+      margin-top: 16px;
+      padding: 20px;
+      background: #fffaf5;
+      border-radius: 14px;
+      border: 2px dashed #e8b4a0;
+      text-align: left;
+    }
+    .promise-result.show { display: block; animation: fadeUp 0.5s ease; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .promise-result .cert-title { text-align: center; font-size: 1.1rem; font-weight: 700; color: #c4674a; }
+    .promise-result .cert-body { margin: 12px 0; font-size: 0.92rem; color: #4a3728; line-height: 1.7; }
+    .promise-result .cert-sign { text-align: right; color: #8a6d5a; font-size: 0.85rem; margin-top: 8px; }
+
+    /* ============ PAGE 6: 抽卡 ============ */
+    .page-6 {
+      background: linear-gradient(135deg, #fce4d6, #fef3e8);
+      text-align: center;
+    }
+    .page-6 .section-title { margin-bottom: 20px; }
+    .page-6 .section-title h2 {
+      font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+      color: #c4674a;
+    }
+    .page-6 .section-title p { color: #8a6d5a; font-size: 0.9rem; }
+
+    .draw-area {
+      display: flex; flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .draw-card {
+      width: 180px; height: 220px;
+      perspective: 800px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .draw-card-inner {
+      position: relative;
+      width: 100%; height: 100%;
+      transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+      transform-style: preserve-3d;
+    }
+    .draw-card.flipped .draw-card-inner {
+      transform: rotateY(180deg);
+    }
+    .draw-card-front, .draw-card-back {
+      position: absolute;
+      width: 100%; height: 100%;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      box-shadow: 0 8px 30px rgba(200,120,80,0.15);
+    }
+    .draw-card-front {
+      background: linear-gradient(135deg, #e8835a, #c4674a);
+      border: 3px solid #d49a80;
+    }
+    .draw-card-front .q-mark {
+      font-size: 3.5rem;
+      color: rgba(255,255,255,0.3);
+    }
+    .draw-card-front .tap-hint {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.7);
+      margin-top: 8px;
+    }
+    .draw-card-back {
+      background: white;
+      transform: rotateY(180deg);
+      border: 3px solid #e8b4a0;
+      padding: 20px;
+    }
+    .draw-card-back .emoji-lg { font-size: 2.8rem; margin-bottom: 8px; }
+    .draw-card-back .act-name {
+      font-size: 1rem; font-weight: 700; color: #c4674a;
+    }
+    .draw-card-back .act-desc {
+      font-size: 0.8rem; color: #7a5d4a; margin-top: 6px;
+    }
+    .draw-btn-reset {
+      background: white;
+      border: 2px solid #e8b4a0;
+      color: #c4674a;
+      padding: 10px 24px;
+      border-radius: 50px;
+      font-size: 0.9rem; font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      -webkit-tap-highlight-color: transparent;
+      min-height: 44px;
+    }
+    .draw-btn-reset:hover { background: #fef3e8; transform: translateY(-2px); }
+
+    /* ============ PRAISE CONFETTI (满屏夸赞) ============ */
+    .praise-container {
+      position: fixed; top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      pointer-events: none;
+      z-index: 999;
+      overflow: hidden;
+    }
+    .praise-item {
+      position: absolute;
+      font-weight: 700;
+      animation: praiseFloat linear forwards;
+      white-space: nowrap;
+      text-shadow: 0 2px 8px rgba(255,255,255,0.8);
+    }
+    @keyframes praiseFloat {
+      0% { transform: translateY(-10vh) translateX(0) rotate(0deg) scale(0.6); opacity: 0; }
+      8% { opacity: 1; transform: translateY(0) translateX(10px) rotate(5deg) scale(1); }
+      85% { opacity: 1; }
+      100% { transform: translateY(110vh) translateX(-20px) rotate(360deg) scale(0.8); opacity: 0; }
+    }
+
+    /* ============ SCRATCH NOTIFICATION ============ */
+    .scratch-hint {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s;
+    }
+    .scratch-hint.show { opacity: 1; pointer-events: auto; }
+    .scratch-hint-box {
+      background: white;
+      border-radius: 24px;
+      padding: 32px 28px;
+      text-align: center;
+      max-width: 320px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+      animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    @keyframes popIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .scratch-hint-box .swipe-icon { font-size: 3rem; margin-bottom: 8px; }
+    .scratch-hint-box h3 { font-size: 1.2rem; color: #c4674a; margin-bottom: 6px; }
+    .scratch-hint-box p { font-size: 0.9rem; color: #7a5d4a; line-height: 1.6; }
+    .scratch-hint-box .btn {
+      margin-top: 16px;
+      padding: 10px 28px;
+    }
+
+    /* === Responsive === */
+    @media (max-width: 600px) {
+      .page { padding: 32px 16px; }
+      .flip-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .flip-card { height: 120px; }
+      .flip-card-front .sweet-text { font-size: 0.75rem; }
+      .flip-card-front .big-emoji { font-size: 1.6rem; }
+      .flip-card-back p { font-size: 0.65rem; }
+      .flip-card-back h4 { font-size: 0.78rem; }
+      .stats-grid { gap: 10px; }
+      .stat-card { padding: 18px 12px; }
+      .stat-card .num { font-size: 1.8rem; }
+      .draw-card { width: 150px; height: 190px; }
+      .nav-dots { right: 10px; gap: 10px; }
+      .nav-dot { width: 8px; height: 8px; }
+      .streak-box { padding: 24px 20px; }
+      .streak-box .days { font-size: 3rem; }
+      .streak-box .days-label { font-size: 0.95rem; }
+      .promise-area { padding: 20px 16px; }
+      .promise-area textarea { font-size: 0.88rem; min-height: 80px; }
+      .page-3 .section-title h2 { font-size: 1.3rem; }
+      .page-4 .section-title h2 { font-size: 1.2rem; }
+      .page-5 .section-title h2,
+      .page-6 .section-title h2 { font-size: 1.2rem; }
+      .health-tip { font-size: 0.78rem; padding: 10px 14px; }
+      .scroll-indicator span { font-size: 0.7rem; }
+    }
+    @media (max-width: 400px) {
+      .page { padding: 24px 12px; }
+      .flip-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .flip-card { height: 110px; }
+      .flip-card-front .sweet-text { font-size: 0.68rem; }
+      .flip-card-front .big-emoji { font-size: 1.4rem; }
+      .flip-card-back p { font-size: 0.6rem; }
+      .flip-card-back h4 { font-size: 0.72rem; }
+      .page-1 h1 { font-size: 1.8rem; }
+      .page-1 .subtitle { font-size: 0.88rem; }
+      .draw-card { width: 130px; height: 170px; }
+      .draw-card-back .emoji-lg { font-size: 2.2rem; }
+      .draw-card-back .act-name { font-size: 0.88rem; }
+      .draw-card-back .act-desc { font-size: 0.72rem; }
+      .streak-box { padding: 20px 16px; }
+      .streak-box .days { font-size: 2.6rem; }
+      .btn { padding: 10px 22px; font-size: 0.9rem; }
+      .stat-card .num { font-size: 1.5rem; }
+      .stat-card .label { font-size: 0.78rem; }
+      .stat-card .desc { font-size: 0.68rem; }
+    }
+    @media (min-height: 800px) {
+      .flip-card { height: 160px; }
+    }
+    @media (min-height: 900px) {
+      .flip-card { height: 170px; }
+      .page { justify-content: center; }
+    }
+    /* Safe area for notch devices */
+    @supports (padding: env(safe-area-inset-top)) {
+      .page { padding-top: max(32px, env(safe-area-inset-top)); padding-bottom: max(32px, env(safe-area-inset-bottom)); }
+      .nav-dots { top: max(50%, env(safe-area-inset-top)); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="scratch-hint" id="scratchHint">
+  <div class="scratch-hint-box">
+    <div class="swipe-icon">👆</div>
+    <h3>上下滑动翻页</h3>
+    <p>每一页都是我想对你说的话<br>轻轻滑一下，慢慢看~</p>
+    <button class="btn" onclick="closeHint()">我知道了 💕</button>
+  </div>
+</div>
+
+<div class="pages-wrapper">
+  <div class="pages-track" id="pagesTrack">
+
+    <!-- ======== PAGE 1: HERO ======== -->
+    <div class="page page-1">
+      <div class="page-indicator">1 / 7</div>
+      <div class="heart-icon">🥺</div>
+      <h1>余亚磊，少喝点</h1>
+      <p class="subtitle">
+        姬雨晴要守护余亚磊一辈子，你要陪伴我长长久久！<br>——你的晴天 ☀️
+      </p>
+      <div class="scroll-indicator" onclick="nextPage()">
+        <span>滑一下，看下一页</span>
+        <div class="arrow">👇</div>
+      </div>
+    </div>
+
+    <!-- ======== PAGE 2: 你的健康我的依靠~ ======== -->
+    <div class="page page-2">
+      <div class="page-indicator">2 / 7</div>
+      <div class="section-title">
+        <h2>你的健康，我的依靠~</h2>
+        <p>👇 戳戳卡片，看看我藏在后面的真心话</p>
+      </div>
+      <div class="flip-grid" id="flipGrid">
+        <!-- Each flip card: front = sweet talk, back = real content -->
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="big-emoji">😴</div>
+              <div class="sweet-text">睡得好最重要</div>
+              <div class="hint-flip">👆 戳我翻面</div>
+            </div>
+            <div class="flip-card-back">
+              <div class="icon">😴</div>
+              <h4>睡得好最重要</h4>
+              <p>喝酒后深度睡眠减少<strong>40%</strong>。你每次说没睡够，都是酒精在捣乱。想让你每天醒来都元气满满！</p>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="big-emoji">🧠</div>
+              <div class="sweet-text">脑子清醒才帅</div>
+              <div class="hint-flip">👆 戳我翻面</div>
+            </div>
+            <div class="flip-card-back">
+              <div class="icon">🧠</div>
+              <h4>脑子清醒才帅</h4>
+              <p>酒精影响记忆力和判断力。你跟我聊天时思路清晰、金句频出的样子，才是最有魅力的你。</p>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="big-emoji">❤️</div>
+              <div class="sweet-text">心脏需要你保护</div>
+              <div class="hint-flip">👆 戳我翻面</div>
+            </div>
+            <div class="flip-card-back">
+              <div class="icon">❤️</div>
+              <h4>心脏需要你保护</h4>
+              <p>过量饮酒让血压飙升、增加心脏病风险。我还想跟你一起看很多很多年的夕阳，所以你的心要好好的。</p>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="big-emoji">💰</div>
+              <div class="sweet-text">省下来的都给你</div>
+              <div class="hint-flip">👆 戳我翻面</div>
+            </div>
+            <div class="flip-card-back">
+              <div class="icon">💰</div>
+              <h4>省下来的都给你</h4>
+              <p>每周少喝两次，一个月能省好几百。我们可以去吃好吃的、看电影、攒钱去旅行！</p>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="big-emoji">🤗</div>
+              <div class="sweet-text">清醒的你更迷人</div>
+              <div class="hint-flip">👆 戳我翻面</div>
+            </div>
+            <div class="flip-card-back">
+              <div class="icon">🤗</div>
+              <h4>清醒的你更迷人</h4>
+              <p>你的每一个拥抱、每一句情话，我都希望是你清清楚楚、真心实意的表达。酒后说的话我可不认账~</p>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="big-emoji">👴</div>
+              <div class="sweet-text">我想跟你一起变老</div>
+              <div class="hint-flip">👆 戳我翻面</div>
+            </div>
+            <div class="flip-card-back">
+              <div class="icon">👴</div>
+              <h4>我想跟你一起变老</h4>
+              <p>从心动到古稀，我想跟你走的路还很长很长。少喝点酒，我们就能多牵很多年手，多去很多地方。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-indicator" onclick="nextPage()">
+        <span>继续往下看~</span>
+        <div class="arrow">👇</div>
+      </div>
+    </div>
+
+    <!-- ======== PAGE 3: 健康数据 ======== -->
+    <div class="page page-3">
+      <div class="page-indicator">3 / 7</div>
+      <div class="section-title">
+        <h2>📊 看看数据，吓一跳</h2>
+        <p>少喝一点，身体会感谢你很多</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="num">-40%</div>
+          <div class="label">深度睡眠减少量</div>
+          <div class="desc">🛌 喝一次酒，少睡一半好觉</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">+10%</div>
+          <div class="label">专注力提升</div>
+          <div class="desc">🎯 戒酒后大脑更清晰</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">2 周</div>
+          <div class="label">肝脏自我修复</div>
+          <div class="desc">⏳ 坚持两周就能开始</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">1 个月</div>
+          <div class="label">皮肤明显改善</div>
+          <div class="desc">✨ 气色好到发光</div>
+        </div>
+      </div>
+      <div class="health-tip">
+        💡 <strong>小知识：</strong> 酒精被 WHO 列为 1 类致癌物（与烟草同级）。
+        但别紧张——少喝、慢喝、不空腹喝，就能大大降低风险。
+      </div>
+      <div class="scroll-indicator" onclick="nextPage()">
+        <span>继续~</span>
+        <div class="arrow">👇</div>
+      </div>
+    </div>
+
+    <!-- ======== PAGE 4: 打卡/夸赞 ======== -->
+    <div class="page page-4">
+      <div class="page-indicator">4 / 7</div>
+      <div class="section-title">
+        <h2>📅 今天没喝酒的第几天？</h2>
+        <p>点一下「今天没喝」，满屏都是我对你的表扬</p>
+      </div>
+      <div class="streak-box">
+        <div class="days" id="streakDays">0</div>
+        <div class="days-label">天 滴酒未沾 🎉</div>
+        <div class="streak-controls">
+          <button class="btn" onclick="checkinPraise()">✅ 今天没喝！</button>
+          <button class="btn btn-secondary" onclick="resetStreak()">🔄 重置</button>
+        </div>
+        <div class="streak-msg" id="streakMsg">点击「今天没喝」开始记录~</div>
+      </div>
+      <div class="scroll-indicator" onclick="nextPage()">
+        <span>下一页有惊喜</span>
+        <div class="arrow">👇</div>
+      </div>
+    </div>
+
+    <!-- ======== PAGE 5: 抽卡 ======== -->
+    <div class="page page-6">
+      <div class="page-indicator">5 / 7</div>
+      <div class="section-title">
+        <h2>🎴 不喝酒，我们抽卡做点别的</h2>
+        <p>戳一下卡片翻面，看看是什么好玩的</p>
+      </div>
+      <div class="draw-area">
+        <div class="draw-card" id="drawCard" onclick="flipDrawCard()">
+          <div class="draw-card-inner">
+            <div class="draw-card-front">
+              <div class="q-mark">?</div>
+              <div class="tap-hint">👆 戳我翻牌</div>
+            </div>
+            <div class="draw-card-back" id="drawCardBack">
+              <div class="emoji-lg" id="drawEmoji">🚶</div>
+              <div class="act-name" id="drawName">压马路聊天</div>
+              <div class="act-desc" id="drawDesc">牵着手，慢慢走，说说话</div>
+            </div>
+          </div>
+        </div>
+        <button class="draw-btn-reset" onclick="resetDraw()">🔄 再抽一张</button>
+      </div>
+      <div class="scroll-indicator" onclick="nextPage()">
+        <span>下一页更有趣~</span>
+        <div class="arrow">👇</div>
+      </div>
+    </div>
+
+    <!-- ======== PAGE 6: 余亚磊怎么说 ======== -->
+    <div class="page page-sayings">
+      <div class="page-indicator">6 / 7</div>
+      <div class="sayings-title">🎤 余亚磊怎么说？</div>
+      <div class="sayings-scene">
+        <div class="cartoon-boy">
+          <div class="sparkle">✨</div>
+          <div class="sparkle">⭐</div>
+          <div class="sparkle">💫</div>
+          <div class="sparkle">🌟</div>
+          <div class="boy-hair"></div>
+          <div class="boy-head">
+            <div class="boy-eyes">
+              <div class="boy-eye"></div>
+              <div class="boy-eye"></div>
+            </div>
+            <div class="boy-smile"></div>
+            <div class="boy-blush-l"></div>
+            <div class="boy-blush-r"></div>
+          </div>
+          <div class="boy-neck"></div>
+          <div class="boy-body"></div>
+          <div class="boy-arm-l"></div>
+          <div class="boy-arm-r"></div>
+          <div class="boy-leg-l"></div>
+          <div class="boy-leg-r"></div>
+        </div>
+        <div class="speech-bubble" id="speechBubble" onclick="showSayings()">
+          <div class="bubble-initial" id="bubbleInitial">
+            余亚磊怎么说？🤔
+            <div class="tap-hint">👆 点击看看</div>
+          </div>
+          <div class="bubble-sayings" id="bubbleSayings">
+            <div class="saying-line">只要心里有，<span class="rhyme">茶水也当酒</span>；</div>
+            <div class="saying-line">只要感情有，<span class="rhyme">喝啥都当酒</span>；</div>
+            <div class="saying-line">感情一到位，<span class="rhyme">不喝也会醉</span></div>
+            <div class="saying-line">万水千山总是情，<span class="rhyme">少喝一杯行不行</span></div>
+            <div class="saying-line">危难之处显身手，<span class="rhyme">兄弟替哥喝杯酒</span></div>
+            <div class="saying-line">万丈红尘三杯酒，<span class="rhyme">千秋大业一壶茶</span></div>
+            <div class="saying-line">中午喝酒不能醉，<span class="rhyme">等到下午还有会</span></div>
+            <div class="saying-line">晚上喝酒不能倒，<span class="rhyme">免得家人到处找</span></div>
+            <div class="saying-line">来时夫人有交代，<span class="rhyme">少喝酒来多吃菜</span></div>
+            <div class="saying-line">酒量不高怕丢丑，<span class="rhyme">自我约束不喝酒</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sayings-hint" id="sayingsHint">点击气泡，看看余亚磊的酒桌顺口溜 🍵</div>
+      <div class="scroll-indicator" onclick="nextPage()">
+        <span>最后一张啦~</span>
+        <div class="arrow">👇</div>
+      </div>
+    </div>
+
+    <!-- ======== PAGE 7: 承诺书 ======== -->
+    <div class="page page-5">
+      <div class="page-indicator">6 / 6</div>
+      <div class="section-title">
+        <h2>📝 写一份给我的承诺</h2>
+        <p>不是强迫你，是你自己愿意</p>
+      </div>
+      <div class="promise-area">
+        <textarea id="promiseText" placeholder="例如：我答应你，以后每周喝酒不超过一次，每次不超过两瓶。如果做到了，你奖励我一个抱抱 🤗" maxlength="500"></textarea>
+        <button class="btn" onclick="generatePromise()">💝 生成承诺书</button>
+        <div class="promise-result" id="promiseResult">
+          <div class="cert-title">📜 爱的承诺书</div>
+          <div class="cert-body" id="promiseBody"></div>
+          <div class="cert-sign" id="promiseSign"></div>
+          <button class="btn btn-secondary" style="margin-top:10px;font-size:0.85rem;padding:8px 20px;" onclick="downloadPromise()">📥 保存留念</button>
+        </div>
+      </div>
+      <div class="scroll-indicator top" onclick="prevPage()" style="position:absolute;top:12px;">
+        <div class="arrow">👆</div>
+        <span>回到开头看看？</span>
+      </div>
+    </div>
+
+  </div><!-- /pages-track -->
+</div><!-- /pages-wrapper -->
+
+<!-- Navigation Dots -->
+<div class="nav-dots" id="navDots">
+  <button class="nav-dot active" data-page="0" onclick="goToPage(0)"></button>
+  <button class="nav-dot" data-page="1" onclick="goToPage(1)"></button>
+  <button class="nav-dot" data-page="2" onclick="goToPage(2)"></button>
+  <button class="nav-dot" data-page="3" onclick="goToPage(3)"></button>
+  <button class="nav-dot" data-page="4" onclick="goToPage(4)"></button>
+  <button class="nav-dot" data-page="5" onclick="goToPage(5)"></button>
+  <button class="nav-dot" data-page="6" onclick="goToPage(6)"></button>
+</div>
+
+<!-- Praise Container -->
+<div class="praise-container" id="praiseContainer"></div>
+
+<script>
+// ============ PAGE NAVIGATION ============
+const TOTAL_PAGES = 7;
+let currentPage = 0;
+let isTransitioning = false;
+const track = document.getElementById('pagesTrack');
+const dots = document.querySelectorAll('.nav-dot');
+
+function updatePage(index) {
+  if (isTransitioning) return;
+  if (index < 0 || index >= TOTAL_PAGES) return;
+  isTransitioning = true;
+  currentPage = index;
+  track.style.transform = `translateY(-${index * 100}vh)`;
+  dots.forEach((d, i) => d.classList.toggle('active', i === index));
+  setTimeout(() => { isTransitioning = false; }, 700);
+}
+
+function nextPage() {
+  if (currentPage < TOTAL_PAGES - 1) {
+    updatePage(currentPage + 1);
+  }
+}
+
+function prevPage() {
+  if (currentPage > 0) {
+    updatePage(currentPage - 1);
+  }
+}
+
+function goToPage(index) {
+  updatePage(index);
+}
+
+// ============ WHEEL / TOUCH / KEYBOARD ============
+let wheelTimeout = false;
+track.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  if (wheelTimeout) return;
+  wheelTimeout = true;
+  setTimeout(() => { wheelTimeout = false; }, 800);
+
+  if (e.deltaY > 20) nextPage();
+  else if (e.deltaY < -20) prevPage();
+}, { passive: false });
+
+let touchStartY = 0;
+let touchDelta = 0;
+document.addEventListener('touchstart', (e) => {
+  touchStartY = e.changedTouches[0].screenY;
+  touchDelta = 0;
+}, { passive: true });
+document.addEventListener('touchmove', (e) => {
+  touchDelta = e.changedTouches[0].screenY - touchStartY;
+}, { passive: true });
+document.addEventListener('touchend', () => {
+  if (Math.abs(touchDelta) > 50) {
+    if (touchDelta < 0) nextPage();
+    else prevPage();
+  }
+}, { passive: true });
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowRight') nextPage();
+  if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') prevPage();
+});
+
+// ============ SCRATCH HINT ============
+function closeHint() {
+  document.getElementById('scratchHint').classList.remove('show');
+}
+
+// Show hint on first visit
+if (!localStorage.getItem('hintShown')) {
+  setTimeout(() => {
+    document.getElementById('scratchHint').classList.add('show');
+  }, 500);
+  localStorage.setItem('hintShown', '1');
+}
+
+// ============ STREAK TRACKER + PRAISE ============
+let streak = parseInt(localStorage.getItem('drinkFreeStreak')) || 0;
+let lastCheckin = localStorage.getItem('drinkFreeLastDate') || '';
+
+function updateStreakUI() {
+  document.getElementById('streakDays').textContent = streak;
+  const msg = document.getElementById('streakMsg');
+  if (streak === 0) msg.textContent = '从今天开始，我们一起加油 💪';
+  else if (streak === 1) msg.textContent = '🎉 第一天！超棒的开始！';
+  else if (streak < 7) msg.textContent = `🔥 已经 ${streak} 天没喝酒了，继续加油！`;
+  else if (streak < 30) msg.textContent = `🌟 ${streak} 天！你太厉害了，我为你骄傲！`;
+  else if (streak < 100) msg.textContent = `🏆 ${streak} 天！已经养成好习惯啦！`;
+  else msg.textContent = `👑 ${streak} 天！你就是传说级别的自律王者！`;
+}
+
+const PRAISES = [
+  '余亚磊太棒了！🌟', '今天又是好样的！💪', '我为你骄傲！🥰', '超帅的！✨',
+  '好厉害！🔥', '爱你！❤️', '你是最棒的！🏆', '真男人！💯',
+  '加油加油！🎉', '太优秀了！👏', '我的英雄！🦸', '无敌了！⚡',
+  '越来越好！🌈', '自律的男生最帅！🤵', '奖励一个抱抱！🤗', '棒呆了！🎊',
+  '今天也是了不起的一天！🌞', '我就知道你可以！😊', '太让人心动了！💘',
+  '你就是我的骄傲！🏅', '自律王者！👑', '余亚磊 YYDS！🚀',
+  '这颗星星送给你！⭐', '余亚磊了不起！🎯'
+];
+const PRAISE_EMOJIS = ['🎉', '🎊', '✨', '🌟', '💫', '⭐', '🔥', '💖', '💗', '🥳', '🎆', '🏆', '👑', '🌈', '💯', '🚀'];
+
+function launchPraise() {
+  const container = document.getElementById('praiseContainer');
+  // 大量元素，真正铺满全屏
+  const count = 80 + Math.floor(Math.random() * 60);
+
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('div');
+    el.className = 'praise-item';
+
+    // 随机水平位置，左右边距各留 2%
+    const left = 2 + Math.random() * 96;
+    el.style.left = left + '%';
+
+    // 随机垂直起始偏移：让第一批元素从不同高度开始出现
+    const startOffset = Math.random() * 40; // 0~40vh 不同高度出发
+    el.style.transform = `translateY(-${10 + startOffset}vh)`;
+
+    // 尺寸：大的字更显眼，小的字丰富层次
+    const isBig = Math.random() > 0.6;
+    if (isBig) {
+      el.style.fontSize = (1.6 + Math.random() * 1.2) + 'rem';
+    } else {
+      el.style.fontSize = (1.0 + Math.random() * 0.6) + 'rem';
+    }
+
+    // 内容：混合夸赞话和 emoji
+    if (Math.random() > 0.35) {
+      el.textContent = PRAISES[Math.floor(Math.random() * PRAISES.length)];
+      el.style.color = ['#c4674a','#e8835a','#d0806a','#a06050','#c04060','#b8563e'][Math.floor(Math.random()*6)];
+    } else {
+      el.textContent = PRAISE_EMOJIS[Math.floor(Math.random() * PRAISE_EMOJIS.length)];
+      if (isBig) el.style.fontSize = (2.0 + Math.random() * 2.0) + 'rem';
+    }
+
+    // 动画时长错开：短则飘得快，长则飘得慢，形成层次感
+    el.style.animationDuration = (3.0 + Math.random() * 4.0) + 's';
+    // 延迟也拉开：0~2.5s 范围，第一批先动，后面陆续跟上
+    el.style.animationDelay = (Math.random() * 2.5) + 's';
+
+    container.appendChild(el);
+    // 最长动画 4+2.5=6.5s，留余量 8s 后清理
+    setTimeout(() => el.remove(), 8000);
+  }
+}
+
+function checkinPraise() {
+  const today = new Date().toDateString();
+  if (lastCheckin === today) {
+    showToast('今天已经打卡过啦~ 明天继续！');
+    return;
+  }
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+
+  if (lastCheckin === yesterday.toDateString() || lastCheckin === '') {
+    if (lastCheckin === '') streak = 1;
+    else streak++;
+  } else {
+    streak = 1;
+  }
+
+  lastCheckin = today;
+  localStorage.setItem('drinkFreeStreak', streak);
+  localStorage.setItem('drinkFreeLastDate', lastCheckin);
+  updateStreakUI();
+
+  // 🎉 FULL SCREEN PRAISE!
+  launchPraise();
+
+  const msgs = [
+    '太棒了！满屏都是我对你的夸奖！🎉',
+    '看到没？你每坚持一天，我就多夸你一次！💕',
+    '你值得所有的赞美！⭐',
+    '余亚磊今天也太棒了吧！🌟'
+  ];
+  showToast(msgs[Math.floor(Math.random() * msgs.length)]);
+}
+
+function resetStreak() {
+  if (confirm('没关系，重新开始也是一种勇气 💪')) {
+    streak = 0; lastCheckin = '';
+    localStorage.setItem('drinkFreeStreak', 0);
+    localStorage.setItem('drinkFreeLastDate', '');
+    updateStreakUI();
+    showToast('🔄 新的开始！加油！');
+  }
+}
+
+updateStreakUI();
+
+// ============ PROMISE ============
+function generatePromise() {
+  const text = document.getElementById('promiseText').value.trim();
+  if (!text) {
+    showToast('✍️ 写点什么吧~');
+    return;
+  }
+  const result = document.getElementById('promiseResult');
+  result.classList.add('show');
+  document.getElementById('promiseBody').textContent = text;
+  const now = new Date();
+  document.getElementById('promiseSign').textContent = `—— ${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日，写给你的承诺`;
+  showToast('💌 承诺书已生成！');
+}
+
+function downloadPromise() {
+  const body = document.getElementById('promiseBody').textContent;
+  const sign = document.getElementById('promiseSign').textContent;
+  const content = `📜 爱的承诺书\n\n${body}\n\n${sign}\n\n—— 为爱少喝点 💕`;
+  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `爱的承诺书_${new Date().toISOString().slice(0,10)}.txt`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('📥 已保存！');
+}
+
+// ============ DRAW CARD ============
+const ACTIVITIES = [
+  { emoji: '🚶', name: '压马路聊天', desc: '牵着手，慢慢走，说说话' },
+  { emoji: '🍳', name: '一起做饭', desc: '你切菜我掌勺，厨房约会' },
+  { emoji: '🎬', name: '窝着看电影', desc: '抱着零食看一部好片' },
+  { emoji: '🎮', name: '打游戏', desc: '双人成行，输赢都开心' },
+  { emoji: '🦶', name: '泡脚养生局', desc: '边泡脚边聊天的治愈时刻' },
+  { emoji: '🏃', name: '一起去运动', desc: '跑步打球，一起出汗' },
+  { emoji: '🛒', name: '逛超市', desc: '推着车买一堆好吃的' },
+  { emoji: '🌅', name: '看日落', desc: '找个天台，静静依偎' },
+  { emoji: '💆', name: '给你按摩', desc: '学了好多手法等你体验' },
+  { emoji: '🎤', name: 'K歌', desc: '两个人的专属演唱会' },
+  { emoji: '🧩', name: '拼拼图', desc: '一起完成一幅画' },
+  { emoji: '📚', name: '逛书店', desc: '各挑一本书，一起读完' }
+];
+
+let currentActivityIndex = -1;
+
+function flipDrawCard() {
+  const card = document.getElementById('drawCard');
+  if (card.classList.contains('flipped')) return;
+  // Pick random activity
+  let idx;
+  do {
+    idx = Math.floor(Math.random() * ACTIVITIES.length);
+  } while (idx === currentActivityIndex && ACTIVITIES.length > 1);
+  currentActivityIndex = idx;
+
+  const act = ACTIVITIES[idx];
+  document.getElementById('drawEmoji').textContent = act.emoji;
+  document.getElementById('drawName').textContent = act.name;
+  document.getElementById('drawDesc').textContent = act.desc;
+
+  card.classList.add('flipped');
+}
+
+function resetDraw() {
+  const card = document.getElementById('drawCard');
+  card.classList.remove('flipped');
+}
+
+// ============ SAYINGS BUBBLE ============
+function showSayings() {
+  const initial = document.getElementById('bubbleInitial');
+  const sayings = document.getElementById('bubbleSayings');
+  const hint = document.getElementById('sayingsHint');
+  if (sayings.classList.contains('show')) {
+    sayings.classList.remove('show');
+    initial.style.display = 'block';
+    hint.textContent = '点击气泡，看看余亚磊的酒桌顺口溜 🍵';
+  } else {
+    initial.style.display = 'none';
+    sayings.classList.add('show');
+    hint.textContent = '再点一下收起~ 👆';
+  }
+}
+
+// ============ TOAST ============
+function showToast(msg) {
+  const existing = document.querySelector('.custom-toast');
+  if (existing) existing.remove();
+  const toast = document.createElement('div');
+  toast.className = 'custom-toast';
+  toast.textContent = msg;
+  Object.assign(toast.style, {
+    position: 'fixed', bottom: '70px', left: '50%', transform: 'translateX(-50%)',
+    background: 'rgba(74,55,40,0.92)',
+    color: '#fff', padding: '12px 24px', borderRadius: '50px',
+    fontSize: '0.9rem', zIndex: '9999', whiteSpace: 'nowrap',
+    boxShadow: '0 8px 30px rgba(0,0,0,0.2)',
+    animation: 'fadeUp 0.4s ease',
+    fontFamily: 'inherit', maxWidth: '85%'
+  });
+  document.body.appendChild(toast);
+  setTimeout(() => {
+    toast.style.transition = 'opacity 0.3s';
+    toast.style.opacity = '0';
+    setTimeout(() => toast.remove(), 300);
+  }, 2500);
+}
+</script>
+</body>
+</html>
